@@ -1,0 +1,29 @@
+# Project Planning & Tasks
+implementation_plan.md
+task.md
+walkthrough.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.env
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# SQLite Database (Optional: uncomment if you don't want to track the DB)
+# *.db
+# *.sqlite
