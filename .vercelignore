@@ -1,0 +1,14 @@
+.git/
+.vercel/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+docs/
+man_base_mesh/
+START_ALL.bat
+README.md
+implementation_plan.md
+task.md
+walkthrough.md

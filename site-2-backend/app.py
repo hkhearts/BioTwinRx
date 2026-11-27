@@ -338,6 +338,24 @@ def get_normals():
 
 
 # ─── Health Check ─────────────────────────────────────────────────────────────
+@app.route("/api", methods=["GET"])
+@app.route("/api/", methods=["GET"])
+def api_root():
+    return jsonify({
+        "service": "DigiTwin-XR Backend API",
+        "status": "online",
+        "endpoints": [
+            "/api/health",
+            "/api/patients",
+            "/api/biomarkers",
+            "/api/twin/<patient_id>",
+            "/api/recommend/<patient_id>",
+            "/api/pharmaco",
+            "/api/normals",
+        ],
+    })
+
+
 @app.route("/api/health", methods=["GET"])
 def health():
     return jsonify({

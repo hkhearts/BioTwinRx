@@ -18,6 +18,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Vercel build artifacts
+.vercel/
+dist/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

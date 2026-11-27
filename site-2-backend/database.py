@@ -5,9 +5,15 @@ import sqlite3
 import json
 import random
 import os
+import shutil
 from datetime import datetime, timedelta
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "digitwin.db")
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+BUNDLED_DB_PATH = os.path.join(os.path.dirname(__file__), "digitwin.db")
+DB_PATH = "/tmp/digitwin.db" if IS_VERCEL else BUNDLED_DB_PATH
+
+if IS_VERCEL and not os.path.exists(DB_PATH) and os.path.exists(BUNDLED_DB_PATH):
+    shutil.copy2(BUNDLED_DB_PATH, DB_PATH)
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
